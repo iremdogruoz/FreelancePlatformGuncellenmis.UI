@@ -1,0 +1,89 @@
+﻿@using System.Data
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Yeni İlan Oluştur</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootswatch/5.3.0/pulse/bootstrap.min.css" />
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-header bg-gradient bg-success text-white p-4 rounded-top-4">
+                        <h4 class="mb-0 fw-bold">🛠️ Yeni Hizmet İlanı Detayları</h4>
+                    </div>
+                    <div class="card-body p-4">
+
+                        @if (ViewBag.HataMesaji != null)
+                        {
+                            <div class="alert alert-danger rounded-3">⚠️ @ViewBag.HataMesaji</div>
+                        }
+
+                        <form action="/Ilan/Ekle" method="post">
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-secondary">Hizmet Veren Uzman Seçin</label>
+                                <select name="hizmetVerenId" class="form-select form-select-lg rounded-3 border-2" required>
+                                    <option value="">-- İlan Sahibi Kullanıcıyı Seçin --</option>
+                                    @foreach (DataRow user in ((DataTable)ViewBag.Kullanicilar).Rows)
+                                    {
+                                        <option value="@user["KullaniciID"]">👤 @user["Ad"] @user["Soyad"] (Bakiye: @user["Bakiye"] TL)</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-secondary">Hizmet Kategorisi</label>
+                                <select name="kategoriId" class="form-select form-select-lg rounded-3 border-2" required>
+                                    <option value="">-- Kategori Seçin --</option>
+                                    @foreach (DataRow kat in ((DataTable)ViewBag.Kategoriler).Rows)
+                                    {
+                                        <option value="@kat["KategoriID"]">📂 @kat["KategoriAd"]</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-secondary">İlan Başlığı</label>
+                                <input type="text" name="baslik" class="form-control rounded-3 border-2" placeholder="Örn: Profesyonel Mobil Uygulama Geliştirilir" required />
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-secondary">Hizmet Açıklaması</label>
+                                <textarea name="aciklama" class="form-control rounded-3 border-2" rows="3" placeholder="Müşterilerinize sunacağınız hizmetin detaylarından bahsedin..." required></textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-bold text-secondary">Hizmet Ücreti (TL)</label>
+                                    <div class="input-group">
+                                        <input type="number" step="0.01" name="ucret" class="form-control rounded-start-3 border-2" placeholder="0.00" required />
+                                        <span class="input-group-text bg-secondary text-white fw-bold rounded-end-3">TL</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-bold text-secondary">Teslim Süresi (Gün)</label>
+                                    <div class="input-group">
+                                        <input type="number" name="teslimSuresi" class="form-control rounded-start-3 border-2" placeholder="Örn: 5" required />
+                                        <span class="input-group-text bg-secondary text-white fw-bold rounded-end-3">Gün</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-3">
+                                <a href="/Ilan/Listele" class="btn btn-light text-secondary fw-bold rounded-pill px-4">İptal Et</a>
+                                <button type="submit" class="btn btn-success bg-gradient fw-bold rounded-pill px-5 shadow-sm">İlanı Yayınla</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
